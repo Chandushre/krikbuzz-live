@@ -1,296 +1,271 @@
-# Krikbuzz Live 🏏
+<div align="center">
 
-A mobile-first cricket match centre built with a TypeScript monorepo.
-Krikbuzz Live combines a responsive Next.js interface, a Fastify API,
-WebSocket delivery streaming, PostgreSQL persistence, Redis Pub/Sub,
-match predictions, a fan chat experience, and grounded match Q&A.
+# 🏏 KRIKBUZZ LIVE
 
-> **Project status:** This repository is a runnable full-stack
-> implementation starter for the assessment. It has been started locally
-> and key frontend/API requests have returned successful responses. It
-> has **not** been externally load-tested or verified as
-> production-ready. The default commentary and moderation paths use
-> deterministic/local fallbacks; optional AI provider integrations
-> require configuration and separate verification.
+### The game never stops.
 
-## Preview
+**A real-time cricket match centre powered by fans and AI.**
 
-Add genuine screenshots from your running application to
-`docs/screenshots/` and keep these filenames, or update the paths below.
+[![GitHub](https://img.shields.io/badge/GitHub-Chandushre-181717?style=for-the-badge&logo=github)](https://github.com/Chandushre)
+[![Repository](https://img.shields.io/badge/Project-Krikbuzz%20Live-7ED957?style=for-the-badge)](https://github.com/Chandushre/krikbuzz-live)
 
-  ------------------------------------------------------------------------------------------
-  Dashboard                                      Live match
-  ---------------------------------------------- -------------------------------------------
-  ![Dashboard](docs/screenshots/dashboard.png)   ![Live
-                                                 match](docs/screenshots/ball-by-ball.png)
+</div>
 
-  ------------------------------------------------------------------------------------------
+---
 
-  --------------------------------------------------------------------------------------
-  Leaderboard                                        Fan chat
-  -------------------------------------------------- -----------------------------------
-  ![Leaderboard](docs/screenshots/leaderboard.png)   ![Fan
-                                                     chat](docs/screenshots/chat.png)
+## 📌 About the Project
 
-  --------------------------------------------------------------------------------------
+Krikbuzz Live is a full-stack cricket match centre designed to bring live match updates, ball-by-ball delivery tracking, fan predictions, leaderboard rankings, chat, and match-focused Q&A into one responsive application.
 
-![Ask the Match](docs/screenshots/ask-match.png)
+The project is implemented as a TypeScript monorepo with a **Next.js frontend**, **Fastify backend**, **PostgreSQL database**, **Prisma ORM**, **WebSockets**, and **Redis Pub/Sub**.
 
-## Features
+> **Project scope:** The current application includes a demo match simulator for development and demonstration. It is not connected to a verified external live-cricket data provider and has not been externally load-tested or certified as production-ready. Optional AI providers require configuration and validation.
 
--   Responsive cricket scoreboard and live ball-by-ball feed.
--   WebSocket streaming with sequence-based replay on reconnect.
--   PostgreSQL persistence through Prisma.
--   Redis Pub/Sub for cross-instance event fan-out.
--   Demo match simulator for local development and demonstrations.
--   Match predictions, scoring, and leaderboard.
--   Fan chat with rate limiting and moderation checks.
--   Ask the Match endpoint grounded in stored delivery records.
--   JWT-based authentication with fan/admin roles.
--   Optional AI provider adapter with deterministic fallback behavior.
+## ✨ Features
 
-## Technology stack
+- **Live match dashboard** — scoreboard, current run rate, overs, and recent deliveries.
+- **Ball-by-ball feed** — delivery updates streamed to connected clients.
+- **Realtime reconnect replay** — clients can request missed deliveries using sequence numbers.
+- **Match predictions** — predict the runs scored in an upcoming over.
+- **Leaderboard** — points and prediction accuracy.
+- **Fan chat** — authenticated chat with rate limiting and moderation checks.
+- **Ask the Match** — Q&A designed to use facts from stored delivery records.
+- **Authentication and roles** — JWT-based authentication with fan/admin access.
+- **Demo simulator** — generates match deliveries for local demonstrations.
 
-  -----------------------------------------------------------------------
-  Area                                Technologies
-  ----------------------------------- -----------------------------------
-  Frontend                            Next.js 15, React 19, TypeScript,
-                                      Tailwind CSS
+## 🖥️ Application Screenshots
 
-  Backend                             Node.js, Fastify, Zod
+### 1. Sign in
 
-  Database                            PostgreSQL, Prisma
+![Krikbuzz Live sign-in screen](docs/screenshots/login.webp)
 
-  Realtime                            WebSockets, Redis Pub/Sub
+### 2. Live match dashboard
 
-  Authentication                      JWT, bcrypt
+![Krikbuzz Live dashboard showing India vs Australia scoreboard](docs/screenshots/dashboard.webp)
 
-  Shared logic                        TypeScript types, cricket scoring
-                                      and prediction utilities
+### 3. Ball-by-ball feed and leaderboard
 
-  Optional AI                         Gemini, Groq, OpenRouter, AWS
-                                      Bedrock
-  -----------------------------------------------------------------------
+![Krikbuzz Live ball-by-ball feed and leaderboard](docs/screenshots/live-feed-leaderboard.webp)
 
-## Repository structure
+### 4. Match predictions
 
-``` text
-krikbuzz-live/
-├── apps/
-│   ├── web/          # Next.js frontend
-│   └── api/          # Fastify REST and WebSocket API
-├── packages/
-│   └── shared/       # Shared types and cricket logic
-├── docs/
-│   └── screenshots/ # Real application screenshots
-├── docker-compose.yml
-├── .env.example
-└── package.json
+![Krikbuzz Live predictions interface](docs/screenshots/predictions.webp)
+
+### 5. Fan chat
+
+![Krikbuzz Live fan chat interface](docs/screenshots/fan-chat.webp)
+
+### 6. Ask the Match
+
+![Krikbuzz Live Ask the Match interface](docs/screenshots/ask-the-match.webp)
+
+## 🧰 Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS |
+| Backend | Node.js, Fastify, Zod |
+| Database | PostgreSQL, Prisma ORM |
+| Realtime | WebSockets |
+| Pub/Sub | Redis |
+| Authentication | JWT, bcrypt |
+| Optional AI providers | Gemini, Groq, OpenRouter, AWS Bedrock |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    Browser[Next.js Web Client] <-->|REST + JWT| API[Fastify API]
+    Browser <-->|WebSocket| WS[Realtime WebSocket Hub]
+    API --> DB[(PostgreSQL)]
+    API <--> Redis[(Redis Pub/Sub)]
+    API --> Simulator[Demo Match Simulator]
+    Simulator --> DB
+    Simulator --> WS
+    API --> AI[Optional AI Adapter]
 ```
 
-## Requirements
+## 📁 Repository Structure
 
--   Node.js 20.10 or later (Node.js 22 LTS recommended).
--   npm 10 or later.
--   Docker Desktop or Docker Engine with Docker Compose.
+```text
+krikbuzz-live/
+├── apps/
+│   ├── web/                 # Next.js frontend
+│   └── api/                 # Fastify REST API and WebSocket server
+├── packages/
+│   └── shared/              # Shared types and cricket logic
+├── scripts/                 # Development and verification scripts
+├── docs/
+│   └── screenshots/         # Application screenshots
+├── docker-compose.yml
+├── .env.example
+├── package.json
+└── README.md
+```
 
-## Run locally
+## 🚀 Getting Started
 
-### 1. Configure environment
+### Prerequisites
 
-Copy `.env.example` to `.env` in the repository root. On Windows
-PowerShell:
+- Node.js 20.10 or later (Node.js 22 LTS recommended)
+- npm 10 or later
+- Docker Desktop or Docker Engine with Docker Compose
 
-``` powershell
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Chandushre/krikbuzz-live.git
+cd krikbuzz-live
+```
+
+### 2. Configure environment variables
+
+Windows PowerShell:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Edit the environment file and replace the development `JWT_SECRET` and
-`ADMIN_PASSWORD` with strong private values. Do not commit `.env` or
-share its contents.
+macOS/Linux:
 
-If the API workspace uses its own environment file, copy the configured
-root file to `apps/api/.env` and keep the required values synchronized.
+```bash
+cp .env.example .env
+```
 
-### 2. Start PostgreSQL and Redis
+Edit `.env` and replace the development `JWT_SECRET` and `ADMIN_PASSWORD` with strong private values. If the API workspace requires its own environment file, create `apps/api/.env` with the required settings.
 
-``` bash
+**Never commit `.env` files, passwords, tokens, or API keys.** Use `.env.example` only as a template.
+
+### 3. Start PostgreSQL and Redis
+
+```bash
 docker compose up -d
 ```
 
-### 3. Install dependencies and initialize Prisma
+### 4. Install dependencies
 
-``` bash
+```bash
 npm install
+```
+
+### 5. Generate Prisma Client and apply migrations
+
+```bash
 npm run db:generate
 npm run db:migrate
+```
+
+### 6. Seed the administrator account
+
+```bash
 npm run seed:admin
 ```
 
-### 4. Start the application
+### 7. Start the application
 
-``` bash
+```bash
 npm run dev
 ```
 
-Open the frontend at <http://localhost:3000>. The API health endpoint is
-<http://localhost:4000/api/health>.
+- Frontend: http://localhost:3000
+- API health check: http://localhost:4000/api/health
 
-The demo simulator creates the `demo` match and emits deliveries
-periodically. Create a normal fan account through the UI. Admin
-credentials are configured through the environment and seeded with
-`npm run seed:admin`.
+The demo simulator creates a `demo` match and periodically emits deliveries. It is intended for local demonstration, not as a verified external cricket data feed.
 
-## Available scripts
+## 🔌 API Overview
 
-``` bash
-npm run dev          # Start the development workspaces
-npm run build        # Build the workspaces
-npm test             # Run the configured tests
-npm run db:generate  # Generate Prisma Client
-npm run db:migrate   # Apply database migrations
-npm run seed:admin   # Seed the admin account
-```
+Except for health and authentication signup/login, API routes require a bearer token.
 
-Run scripts from the repository root. Exact script availability is
-defined by the root `package.json`.
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | API health check |
+| `POST` | `/api/auth/signup` | Register a fan account |
+| `POST` | `/api/auth/login` | Authenticate and receive a token |
+| `GET` | `/api/matches` | List available matches |
+| `GET` | `/api/matches/:id/balls?since=N` | Retrieve deliveries after sequence `N` |
+| `WS` | `/ws?matchId=demo&since=N&token=JWT` | Replay and stream live deliveries |
+| `POST` | `/api/matches/:id/predictions` | Submit a match prediction |
+| `GET` | `/api/matches/:id/leaderboard` | Retrieve leaderboard standings |
+| `GET` | `/api/matches/:id/chat` | Retrieve recent chat messages |
+| `POST` | `/api/matches/:id/chat` | Submit a chat message |
+| `POST` | `/api/matches/:id/ask` | Ask about stored match data |
+| `POST` | `/api/matches/:id/simulate` | Admin-only simulator controls |
 
-## API overview
+Refer to the API implementation for exact request and response schemas.
 
-All `/api/*` routes except health and authentication signup/login
-require a bearer token.
+## 🧮 Prediction Scoring
 
-  --------------------------------------------------------------------------------------
-  Method                  Endpoint                               Purpose
-  ----------------------- -------------------------------------- -----------------------
-  GET                     `/api/health`                          API health check
+- Exact prediction: **10 points**
+- Adjacent prediction: **3 points**
+- Other outcomes: **0 points**
 
-  POST                    `/api/auth/signup`                     Register a fan account
+Predictions lock when the selected over begins. Scoring is designed to avoid repeatedly scoring the same prediction.
 
-  POST                    `/api/auth/login`                      Authenticate and
-                                                                 receive a token
+## ⚡ Realtime Design
 
-  GET                     `/api/matches`                         List matches
+Each delivery has an increasing sequence number. A reconnecting client sends its last applied sequence so the server can replay missed persisted deliveries in ascending order and resume live updates. Clients should deduplicate deliveries by sequence number.
 
-  GET                     `/api/matches/:id/balls?since=N`       Retrieve persisted
-                                                                 deliveries after
-                                                                 sequence `N`
+Redis Pub/Sub supports event fan-out when Redis is configured. Pub/Sub is not a durable event store; production deployments should validate replay behavior during process restarts and subscriber interruptions.
 
-  WS                      `/ws?matchId=demo&since=N&token=JWT`   Replay and stream live
-                                                                 deliveries
+## 🤖 AI and Data Grounding
 
-  POST                    `/api/matches/:id/predictions`         Submit a match
-                                                                 prediction
+The baseline commentary and moderation behavior can use deterministic local fallbacks. Optional provider adapters support Gemini, Groq, OpenRouter, and AWS Bedrock through environment configuration.
 
-  GET                     `/api/matches/:id/leaderboard`         Retrieve prediction
-                                                                 leaderboard
+Ask the Match is designed to answer from facts computed from stored delivery records and decline unsupported questions. AI output should be validated against those facts before being shown to users. Provider credentials are not included in this repository.
 
-  GET                     `/api/matches/:id/chat`                Retrieve recent chat
-                                                                 messages
+## 🧪 Testing
 
-  POST                    `/api/matches/:id/chat`                Send a chat message
+Run the configured tests and build:
 
-  POST                    `/api/matches/:id/ask`                 Ask a question grounded
-                                                                 in match records
-
-  POST                    `/api/matches/:id/simulate`            Admin-only simulator
-                                                                 controls
-  --------------------------------------------------------------------------------------
-
-Refer to the API route implementation for request and response schemas.
-
-## Realtime delivery and scoring
-
-The client tracks the last applied delivery sequence and reconnects with
-that sequence to request catch-up data. The server replays persisted
-deliveries in ascending order and handles live events during replay;
-clients should deduplicate by sequence.
-
-Wides and no-balls are treated as illegal deliveries and do not advance
-the legal-ball count used for over display. Prediction scoring awards 10
-points for an exact bucket and 3 points for an adjacent bucket, with
-other outcomes scoring zero.
-
-The demo simulator is intended for demonstration. Run only one simulator
-leader per match to avoid multiple independent demo writers.
-
-## Ask the Match and AI behavior
-
-The baseline Ask the Match flow uses facts derived from stored delivery
-records and is designed to decline unsupported questions rather than
-invent scorecard facts. Commentary is asynchronous and should not block
-delivery persistence or broadcast.
-
-Optional provider configuration is available for Gemini, Groq,
-OpenRouter, and AWS Bedrock. Provider credentials are not included.
-Configure them privately and validate provider output before enabling an
-AI integration in a public deployment.
-
-## Testing and verification
-
-Run:
-
-``` bash
+```bash
 npm test
 npm run build
 ```
 
-The current test suite includes shared-logic tests and an API
-route-registration smoke test. These do not replace end-to-end testing
-against PostgreSQL, Redis, WebSocket clients, and a production-like
-deployment.
+The configured tests include shared-logic tests and an API route-registration smoke test. These do not replace end-to-end testing against PostgreSQL, Redis, WebSocket clients, and a production-like deployment.
 
-Before submitting the project, verify authentication and authorization,
-reconnect replay, prediction locking/scoring, chat rate
-limiting/moderation, mobile responsiveness, and error/loading states.
-Record measured performance rather than claiming unmeasured capacity.
+## ☁️ Deployment Notes
 
-## Deployment notes
+The frontend and backend are separate services:
 
-The frontend and backend are separate deployable services:
+- **Frontend:** `apps/web` can be deployed to Vercel or another Next.js-compatible platform.
+- **Backend and WebSockets:** `apps/api` requires a persistent Node.js hosting service that supports WebSockets.
+- **Database:** use a managed PostgreSQL instance.
+- **Redis:** use a managed Redis-compatible service when cross-instance Pub/Sub is needed.
 
--   **Frontend:** deploy `apps/web` to Vercel or another
-    Next.js-compatible platform.
--   **API and WebSockets:** deploy `apps/api` to a persistent Node.js
-    hosting service that supports WebSockets.
--   **Database:** use a managed PostgreSQL service.
--   **Redis:** use a managed Redis-compatible service when
-    cross-instance Pub/Sub is required.
+Configure production environment variables in the hosting dashboards and set frontend API/WebSocket URLs to the deployed backend. Do not use `localhost` URLs in a public deployment.
 
-Configure production environment variables in the hosting provider's
-dashboard. Set the frontend's API/WebSocket base URLs to the deployed
-API address. Do not use `localhost` URLs in a public deployment. Vercel
-deployment of the frontend alone does not deploy the Fastify API,
-PostgreSQL, or Redis.
+**Deploying the frontend to Vercel alone does not deploy the Fastify API, PostgreSQL, or Redis.**
 
-## Security and production-readiness
+## 🔐 Security and Production Readiness
 
-Before public production use, add or verify:
+Before production use, review and implement:
 
--   Strong secrets stored in a secret manager.
--   HTTPS/WSS and secure deployment headers.
--   Password reset and email verification.
--   A documented CSRF strategy if authentication moves to cookies.
--   Distributed rate limiting and production-grade moderation.
--   Request logging with sensitive-data redaction and observability.
--   Database backups and migration automation.
--   WebSocket heartbeat, connection limits, and backpressure.
--   Simulator leader election and idempotent event handling.
--   End-to-end tests and load tests with measured results.
+- Strong secrets stored in a secret manager.
+- HTTPS/WSS and secure deployment headers.
+- Password reset and email verification.
+- A suitable CSRF strategy if authentication moves to cookies.
+- Distributed rate limiting and production-grade moderation.
+- Request logging with sensitive-data redaction and observability.
+- Database backups and automated migration workflows.
+- WebSocket heartbeat, connection limits, and backpressure.
+- Simulator leader election and idempotent event handling.
+- End-to-end and load testing.
 
-The local in-memory rate limiter and fallback moderation logic are
-development defaults, not production-grade controls.
+The local in-memory rate limiter and fallback moderation logic are development defaults, not production-grade controls. Do not claim production capacity without measured load-test results.
 
-## Author
+## 👩‍💻 Author
 
-**Chandu Shree**\
-Computer Science & Engineering
+**Chandu Shree**  
+Computer Science and Engineering
 
--   GitHub: [Add your GitHub profile](YOUR_GITHUB_PROFILE_URL)
--   Portfolio: [Add your portfolio](YOUR_PORTFOLIO_URL)
+- GitHub: [Chandushre](https://github.com/Chandushre)
+- Project repository: [Krikbuzz Live](https://github.com/Chandushre/krikbuzz-live)
 
-------------------------------------------------------------------------
+---
 
-If you are reviewing this project, start with the screenshots, run
-instructions, API overview, and testing/production-readiness notes
-above.
+<div align="center">
+
+**Krikbuzz Live — The game never stops. 🏏**
+
+</div>
